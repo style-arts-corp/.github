@@ -2,7 +2,10 @@
 # requires-python = ">=3.11"
 # dependencies = ["fonttools", "brotli", "pillow"]
 # ///
-"""profile/assets/*.svg を生成する。実行: uv run scripts/build_profile.py"""
+"""profile/assets/*.svg を生成する。実行: uv run scripts/build_profile.py
+
+NEWS はサイトの「最新情報」を写した固定値。サイトにお知らせが増えたら NEWS を書き換えて再生成する。
+"""
 import base64
 import html
 import io
@@ -86,7 +89,7 @@ def woff2(key, chars):
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.hinting = False
-    f = TTFont(path)
+    f = TTFont(path, recalcTimestamp=False)
     s = subset.Subsetter(opts)
     s.populate(text="".join(sorted(chars)) + " ")
     s.subset(f)
@@ -186,6 +189,7 @@ def hero():
         "@keyframes d2{to{transform:translate(-90px,50px) scale(.9)}}"
         "@keyframes d3{to{transform:translate(50px,60px)}}"
         "@keyframes spin{to{transform:rotate(360deg)}}"
+        ".b1,.b2{transform-box:fill-box;transform-origin:center}"
         ".b1{animation:d1 11s ease-in-out infinite alternate}"
         ".b2{animation:d2 14s ease-in-out infinite alternate}"
         ".b3{animation:d3 9s ease-in-out infinite alternate}"
